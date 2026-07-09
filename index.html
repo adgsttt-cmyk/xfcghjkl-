@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FLAME &amp; DOUGH | Craft Pizza</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#93000a",
+                        "outline": "#ae887f",
+                        "on-primary-container": "#560e00",
+                        "tertiary-fixed-dim": "#ebc23e",
+                        "background": "#131313",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary-fixed-dim": "#ffb4a2",
+                        "on-secondary": "#562000",
+                        "inverse-on-surface": "#303030",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "tertiary": "#ebc23e",
+                        "inverse-surface": "#e5e2e1",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-highest": "#353535",
+                        "on-secondary-fixed": "#341100",
+                        "secondary-fixed": "#ffdbcb",
+                        "surface-variant": "#353535",
+                        "tertiary-container": "#cda721",
+                        "surface-container": "#202020",
+                        "on-tertiary-container": "#4e3d00",
+                        "on-primary-fixed-variant": "#8a1d00",
+                        "on-surface-variant": "#e8bdb3",
+                        "secondary-container": "#fd6c00",
+                        "surface-tint": "#ffb4a2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary": "#621100",
+                        "outline-variant": "#5e3f38",
+                        "on-secondary-container": "#562000",
+                        "on-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "primary-container": "#ff562c",
+                        "surface-bright": "#393939",
+                        "secondary-fixed-dim": "#ffb692",
+                        "tertiary-fixed": "#ffe087",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed": "#ffdad2",
+                        "secondary": "#ffb692",
+                        "surface-container-low": "#1b1b1c",
+                        "surface-dim": "#131313",
+                        "primary": "#ffb4a2",
+                        "on-tertiary": "#3c2f00",
+                        "on-primary-fixed": "#3c0700",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#b42800",
+                        "on-secondary-fixed-variant": "#7a3000"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "xl": "80px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "label-sm": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-lg": ["Montserrat"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-card { background: rgba(30, 30, 30, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 8px 32px 0 rgba(18, 3, 0, 0.37); }
+        .btn-primary { background: linear-gradient(135deg, #ff562c 0%, #fd6c00 100%); transition: all 0.3s ease; }
+        .btn-primary:active { transform: scale(0.95); }
+        .nav-active { color: #ffb4a2; font-weight: 700; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Floating ingredients animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        .float-item { animation: float 6s ease-in-out infinite; }
+        .float-delay-1 { animation-delay: 1s; }
+        .float-delay-2 { animation-delay: 2s; }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0e0e0e;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple-effect {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+        @keyframes ripple-animation {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- Loader -->
+<div id="loader">
+<div class="flex flex-col items-center">
+
+<p class="mt-4 font-label-lg text-label-lg text-primary tracking-widest animate-pulse">HEATING UP...</p>
+</div>
+</div>
+<!-- Header / TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(18,3,0,0.37)] h-20 flex justify-between items-center px-4 md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary hover:scale-105 transition-transform duration-300" id="menuBtn">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+<div class="flex items-center">
+<img alt="FLAME &amp; DOUGH" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLulvj-tDns2DJF2TPE2oERemUetadCUVrPlVpCrDZuU_u-j4sbT07YQILNf8FT5xwaq4LvL29zxEXhXOEDAMSoWvRXjbtQReNKgfAK0-fzuc-MC6t_9rJedXdNDkcixHBYKm6B3y1Az0YnBBz9iN79Ypt_7rSjWvApQCmCGIYXG6YZ1939kAzsDMU704DjcZU0oiLV_ge-gzNFIEiLFB9OsuKnyuNtG-Y3Jou1O5rdcbePii849NbkgPB4e"/>
+<span class="ml-2 font-display-lg-mobile text-headline-md tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-secondary-container hidden sm:block">FLAME &amp; DOUGH</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface/70 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[28px]">search</span>
+</button>
+<button class="p-2 relative text-primary hover:scale-105 transition-transform duration-300" id="cartBtn">
+<span class="material-symbols-outlined text-[28px]">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-secondary-container text-on-secondary-fixed text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full border-2 border-surface" id="cartCount">0</span>
+</button>
+</div>
+</header>
+<!-- Side Drawer -->
+<div class="fixed inset-0 bg-black/60 z-[60] hidden backdrop-blur-sm" id="drawerOverlay"></div>
+<aside class="fixed top-0 left-0 h-screen w-80 z-[70] bg-surface-container-lowest/95 backdrop-blur-2xl border-r border-white/10 -translate-x-full transition-transform duration-300 flex flex-col p-md space-y-base" id="drawer">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-display-lg text-primary text-headline-lg">CRAFT PIZZA</h2>
+<button class="text-on-surface-variant" id="closeDrawer"><span class="material-symbols-outlined">close</span></button>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-4 rounded-xl bg-primary-container/20 text-primary border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-lg text-label-lg">Menu</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">local_fire_department</span>
+<span class="font-label-lg text-label-lg">Specials</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-lg text-label-lg">Locations</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-lg text-label-lg">About</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">potted_plant</span>
+<span class="font-label-lg text-label-lg">Track Order</span>
+</a>
+</nav>
+</aside>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex items-center overflow-hidden px-4 md:px-margin-desktop py-xl">
+
+<div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-md relative z-10">
+<div class="flex flex-col justify-center" data-aos="fade-right">
+<span class="text-secondary font-label-lg text-label-lg tracking-[0.3em] mb-4">CRAFTED BY HAND</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 leading-none">
+                        FLAME &amp; <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-secondary-container">DOUGH</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface/70 mb-10 max-w-md">
+                        Authentic wood-fired mastery meets modern culinary innovation. Experience the heat of perfection in every slice.
+                    </p>
+<div class="flex gap-4">
+<button class="ripple btn-primary px-8 py-4 rounded-full font-label-lg text-label-lg text-on-primary-fixed shadow-lg shadow-primary-container/25">ORDER NOW</button>
+<button class="glass px-8 py-4 rounded-full font-label-lg text-label-lg text-on-surface hover:bg-white/10 transition-colors">VIEW MENU</button>
+</div>
+</div>
+<div class="relative flex justify-center items-center mt-xl lg:mt-0" data-aos="zoom-in">
+<div class="absolute inset-0 bg-primary-container/10 blur-[100px] rounded-full scale-75 animate-pulse"></div>
+<img alt="Signature Pizza" class="relative z-10 w-full max-w-[500px] drop-shadow-[0_25px_50px_rgba(18,3,0,0.6)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJdmjJcdRgQyLPVsm_m9C8-rAgFw0D391FzVQ0wNjYja9x-RkPUC61uTY3Xe2jOZbkpSi0PrOcP1WQh_pXyAfj367BLttbWv23BgBoYpOZaTaok0Ut_FQNE3FoxD2GlD2fsKtLt3blZudHWyfilELc8pxwAQVgBKmSLUPIsV__2R6VnRQQsgm39TO68nbPtUBUfydL5WEVxLBp4xYqqs5wXU8g0yLOAlvvhik_dvXxKFADAfhDlLq19eoaIJ7fc2GhLe20XI_2nVqv"/>
+<!-- Floating Elements -->
+<span class="material-symbols-outlined absolute top-10 right-10 text-primary-container/40 text-[48px] float-item">potted_plant</span>
+<span class="material-symbols-outlined absolute bottom-20 left-10 text-tertiary-fixed-dim/30 text-[32px] float-item float-delay-1">grain</span>
+<span class="material-symbols-outlined absolute top-1/2 -right-4 text-secondary-fixed/40 text-[40px] float-item float-delay-2">local_fire_department</span>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="py-lg px-4 md:px-margin-desktop overflow-hidden">
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
+<button class="flex items-center gap-3 glass-card px-6 py-4 rounded-full min-w-fit border-primary/40 bg-primary-container/10">
+<span class="material-symbols-outlined text-primary fill-icon">local_pizza</span>
+<span class="font-label-lg text-label-lg text-primary">PIZZA</span>
+</button>
+<button class="flex items-center gap-3 glass px-6 py-4 rounded-full min-w-fit hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface/60">bakery_dining</span>
+<span class="font-label-lg text-label-lg text-on-surface/60">SNACKS</span>
+</button>
+<button class="flex items-center gap-3 glass px-6 py-4 rounded-full min-w-fit hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface/60">local_bar</span>
+<span class="font-label-lg text-label-lg text-on-surface/60">DRINKS</span>
+</button>
+<button class="flex items-center gap-3 glass px-6 py-4 rounded-full min-w-fit hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface/60">icecream</span>
+<span class="font-label-lg text-label-lg text-on-surface/60">DESSERTS</span>
+</button>
+</div>
+</section>
+<!-- Menu Grid -->
+<section class="py-xl px-4 md:px-margin-desktop container mx-auto">
+<div class="flex justify-between items-end mb-xl" data-aos="fade-up">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">OUR SIGNATURE MENU</h2>
+<p class="text-on-surface/60 mt-2 font-body-md text-body-md">Sourced locally, fired globally.</p>
+</div>
+<button class="hidden md:flex items-center gap-2 text-primary font-label-lg text-label-lg group">
+                    VIEW ALL <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter" id="menuGrid">
+<!-- Pizza cards injected by JS -->
+</div>
+</section>
+<!-- Special Offers -->
+<section class="py-xl px-4 md:px-margin-desktop">
+<div class="relative rounded-[32px] overflow-hidden p-10 md:p-20 text-center" data-aos="zoom-in">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic top-down shot of a crowded pizza party table with warm ambient string lights, hands grabbing slices, steam rising, deep shadows and warm orange highlights in a luxury rustic setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQbTQYHQp6EuaGQdKoHxpqWMhZyvO_kzapf4GVHg7VU1N1tEMh7LswdICicrkXbMekD4AJsSS1rBebLrWmC_9IIAJ6qQp_pYzsvecolzBr_IppN_6riTgcH-OzvGpRGk_RBkU8FqKOPXK1E8esfZ-nJl3BuVQXU6GVUKfwsUjFd5H18LXo6EQVsopxyM5cS3sA288WUgWaJ4oMbsTunrFUxCgUt38LEUthUuxpunlyVw2BzUPEE9o-R95pXlFB62aQcg4qWH5Umpjb')"></div>
+<div class="absolute inset-0 bg-black/70 backdrop-blur-[2px]"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<span class="text-tertiary-fixed font-label-lg text-label-lg tracking-[0.2em] mb-4 block">LIMITED TIME OFFER</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg text-white mb-6">WEEKEND FEAST FOR TWO</h2>
+<p class="text-white/80 font-body-lg text-body-lg mb-8">2 Large Signature Pizzas + 4 Drinks + Garlic Knots for only $39.99</p>
+<div class="flex justify-center gap-4 md:gap-8 mb-10">
+<div class="flex flex-col items-center">
+<span class="text-4xl font-bold text-white countdown-hour">12</span>
+<span class="text-xs text-white/50">HRS</span>
+</div>
+<div class="text-4xl font-bold text-white">:</div>
+<div class="flex flex-col items-center">
+<span class="text-4xl font-bold text-white countdown-min">45</span>
+<span class="text-xs text-white/50">MINS</span>
+</div>
+<div class="text-4xl font-bold text-white">:</div>
+<div class="flex flex-col items-center">
+<span class="text-4xl font-bold text-white countdown-sec">30</span>
+<span class="text-xs text-white/50">SECS</span>
+</div>
+</div>
+<button class="ripple btn-primary px-10 py-5 rounded-full font-label-lg text-label-lg text-on-primary-fixed">CLAIM OFFER NOW</button>
+</div>
+</div>
+</section>
+<!-- Why Us -->
+<section class="py-xl px-4 md:px-margin-desktop container mx-auto bg-surface-container-low rounded-[48px] my-xl">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<div class="flex flex-col items-center text-center p-md" data-aos="fade-up">
+<div class="h-20 w-20 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[40px]">delivery_dining</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Fast Delivery</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Piping hot from our oven to your doorstep in under 30 minutes. Guaranteed freshness.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md" data-aos="fade-up" data-aos-delay="100">
+<div class="h-20 w-20 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[40px]">agriculture</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Fresh Ingredients</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Locally sourced organic produce and premium imported Italian flour for that perfect crunch.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md" data-aos="fade-up" data-aos-delay="200">
+<div class="h-20 w-20 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[40px]">workspace_premium</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Chef Crafted</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Each pizza is a masterpiece, hand-stretched and fired by award-winning artisans.</p>
+</div>
+</div>
+</section>
+<!-- Reviews -->
+<section class="py-xl px-4 md:px-margin-desktop container mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center mb-xl">VOICES OF THE VIBE</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<div class="glass-card p-8 rounded-3xl" data-aos="fade-up">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined fill-icon">star</span>
+<span class="material-symbols-outlined fill-icon">star</span>
+<span class="material-symbols-outlined fill-icon">star</span>
+<span class="material-symbols-outlined fill-icon">star</span>
+<span class="material-symbols-outlined fill-icon">star</span>
+</div>
+<p class="font-body-lg text-body-lg italic mb-6">"Best wood-fired pizza in the city. That charred crust is exactly what I crave. The Pepperoni is legendary!"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center font-bold text-white">JD</div>
+<div>
+<h4 class="font-label-lg text-label-lg">James Dalton</h4>
+<span class="text-xs text-on-surface/40">Verified Foodie</span>
+</div>
+</div>
+</div>
+<!-- More reviews can be added here -->
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-xl px-4 md:px-margin-desktop container mx-auto max-w-3xl">
+<h2 class="font-headline-lg text-headline-lg text-center mb-xl">FAQ</h2>
+<div class="space-y-4">
+<div class="glass-card rounded-2xl overflow-hidden faq-item active">
+<button class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+<span class="font-headline-md text-body-lg">Do you offer vegan/gluten-free options?</span>
+<span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 pb-6 text-on-surface-variant font-body-md">
+                        Yes! We have a dedicated vegan menu with house-made nut cheese and offer certified gluten-free crusts baked in a separate area to avoid cross-contamination.
+                    </div>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden faq-item">
+<button class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+<span class="font-headline-md text-body-lg">What is your delivery radius?</span>
+<span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 pb-6 text-on-surface-variant font-body-md hidden">
+                        We currently deliver within a 10-mile radius of our flagship locations. You can check your specific address on the ordering page.
+                    </div>
+</div>
+</div>
+</section>
+<!-- Contact -->
+<section class="py-xl px-4 md:px-margin-desktop container mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl glass-card rounded-[40px] p-8 md:p-16">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-6">FEEL THE HEAT?</h2>
+<p class="text-on-surface-variant font-body-lg mb-10">Have a question, feedback, or want to host a private pizza party? Drop us a line.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-body-md">123 Ember Lane, Gastronomy District, NYC</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-body-md">+1 (800) FLAME-01</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="font-body-md">hello@flameanddough.com</span>
+</div>
+</div>
+</div>
+<form class="space-y-4">
+<input class="w-full bg-surface-container rounded-xl border-outline-variant/30 text-on-surface p-4 focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Name" type="text"/>
+<input class="w-full bg-surface-container rounded-xl border-outline-variant/30 text-on-surface p-4 focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Email" type="email"/>
+<textarea class="w-full bg-surface-container rounded-xl border-outline-variant/30 text-on-surface p-4 focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Your Message" rows="4"></textarea>
+<button class="ripple btn-primary w-full py-4 rounded-xl font-label-lg text-label-lg text-on-primary-fixed" type="submit">SEND FIRE</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30 pt-xl pb-md">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-4 md:px-margin-desktop max-w-[1440px] mx-auto mb-xl">
+<div class="space-y-6">
+<h3 class="font-headline-md text-primary">FLAME &amp; DOUGH</h3>
+<p class="text-on-surface-variant text-body-md">Crafting the perfect fire-kissed experience since 2024.</p>
+<div class="flex gap-4">
+<a class="h-10 w-10 glass rounded-full flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="h-10 w-10 glass rounded-full flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">group</span></a>
+<a class="h-10 w-10 glass rounded-full flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-lg text-white mb-6 uppercase tracking-widest">Navigation</h4>
+<ul class="space-y-4 text-on-surface-variant font-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">Menu</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Specials</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Order Online</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Locations</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-white mb-6 uppercase tracking-widest">Support</h4>
+<ul class="space-y-4 text-on-surface-variant font-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">Track Order</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Nutrition</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-white mb-6 uppercase tracking-widest">Newsletter</h4>
+<p class="text-on-surface-variant mb-4 font-body-md">Get 20% off your first order.</p>
+<div class="flex">
+<input class="bg-surface rounded-l-xl border-none p-3 w-full" placeholder="Email" type="text"/>
+<button class="bg-primary px-4 rounded-r-xl text-on-primary"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+<div class="border-t border-white/5 py-8 text-center text-on-surface/40 text-xs tracking-widest px-4">
+            © 2024 FLAME &amp; DOUGH. CRAFTED BY HAND. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+<script>
+        // Initialize AOS
+        AOS.init({ duration: 800, once: true });
+
+        // Cart State Management
+        let cart = JSON.parse(localStorage.getItem('flame_dough_cart')) || [];
+        const cartCountEl = document.getElementById('cartCount');
+
+        const updateCartUI = () => {
+            const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+            cartCountEl.textContent = count;
+            localStorage.setItem('flame_dough_cart', JSON.stringify(cart));
+        };
+
+        const addToCart = (pizza) => {
+            const existing = cart.find(item => item.id === pizza.id && item.size === pizza.size);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...pizza, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Animation feedback
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-10 left-1/2 -translate-x-1/2 glass px-6 py-3 rounded-full z-[100] text-primary font-label-lg animate-bounce';
+            toast.textContent = `${pizza.name} added to cart!`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        };
+
+        // Menu Data
+        const menuItems = [
+            { id: 1, name: 'Margherita', price: 14.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGx_1NNifuOXQWzF8vpKQpE6kXPSoJtYTyP6-nqnSr2CtXUFElmUkdpOUSt-o9CmtO7nyOmMrSA8sPZfusuAk00_HEgncBskeJHK9Rxo1LDXIv4eQ8zFbvVui5dOSPO2_o0ykoDp04KOKWcmknYdiOhtVctuFD8-9_N-SbdJJSv-cWZOGw87U3kX3DABCxYJ_KdKQGlRihtxTPSyKsT6-okpDHA2kEYkbUX7H9Al4eL1dFoj-QYWF9fI7VO7G4cj-d33FPTYefvyAi', tags: ['Vegetarian', 'Classic'] },
+            { id: 2, name: 'Flame Pepperoni', price: 16.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJdmjJcdRgQyLPVsm_m9C8-rAgFw0D391FzVQ0wNjYja9x-RkPUC61uTY3Xe2jOZbkpSi0PrOcP1WQh_pXyAfj367BLttbWv23BgBoYpOZaTaok0Ut_FQNE3FoxD2GlD2fsKtLt3blZudHWyfilELc8pxwAQVgBKmSLUPIsV__2R6VnRQQsgm39TO68nbPtUBUfydL5WEVxLBp4xYqqs5wXU8g0yLOAlvvhik_dvXxKFADAfhDlLq19eoaIJ7fc2GhLe20XI_2nVqv', tags: ['Best Seller', 'Spicy'] },
+            { id: 3, name: 'BBQ Smokehouse', price: 18.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5c_Se95uDByTIwezbE6wavkIN79HU34snzSVL4b-mfMMEJQ89_FtPtSPs4ivB4C_7DCv06gf7XSKEKk-eXBMF0SBmUUj5Bpqz0sLGQqcZHDItrkoU-yVlgsIZklWr4nBxevOhZGNxKUoHcTMocrqsLbWvmQtKtorIx30VTP-1fnL8FiqcozBhuBHqy7y1-cgXCvfnwZhH0Rr-ntnFYv1MJZoNl9kDVzLyHG8-XiGYVwaqUw0aZLdhvw7UpOxOCceGf9khnCWqApHU', tags: ['Meat Lovers'] },
+            { id: 4, name: 'Four Cheese Bliss', price: 17.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCofa8Aly3nNDqc8xsNH-Dv0oDziqwXM-xU7kovctK_qvdBZHb4g7tmbunQYI50trqneTLd_COI2hCQOLmeD_NN3BHJvscXRGyynbvCB5Q7cmJbJSGS_MpozIPJtTGeTCNGbWfo_N9z3MGaDcZOsd92hIMd7cXdZTvJcwcKVN2LW9pkDKpwG8POwmPlZPJRStIUTHAgjIawmhnPHaLl5EX4b9g7BNQQOdISI1VIq-6OrREZTnq1arCaKWqPm1INgTiCANvIT_KEkOmC', tags: ['Vegetarian'] },
+            { id: 5, name: 'The Garden Fire', price: 15.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGx_1NNifuOXQWzF8vpKQpE6kXPSoJtYTyP6-nqnSr2CtXUFElmUkdpOUSt-o9CmtO7nyOmMrSA8sPZfusuAk00_HEgncBskeJHK9Rxo1LDXIv4eQ8zFbvVui5dOSPO2_o0ykoDp04KOKWcmknYdiOhtVctuFD8-9_N-SbdJJSv-cWZOGw87U3kX3DABCxYJ_KdKQGlRihtxTPSyKsT6-okpDHA2kEYkbUX7H9Al4eL1dFoj-QYWF9fI7VO7G4cj-d33FPTYefvyAi', tags: ['Vegan'] },
+            { id: 6, name: 'Double Inferno', price: 19.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJdmjJcdRgQyLPVsm_m9C8-rAgFw0D391FzVQ0wNjYja9x-RkPUC61uTY3Xe2jOZbkpSi0PrOcP1WQh_pXyAfj367BLttbWv23BgBoYpOZaTaok0Ut_FQNE3FoxD2GlD2fsKtLt3blZudHWyfilELc8pxwAQVgBKmSLUPIsV__2R6VnRQQsgm39TO68nbPtUBUfydL5WEVxLBp4xYqqs5wXU8g0yLOAlvvhik_dvXxKFADAfhDlLq19eoaIJ7fc2GhLe20XI_2nVqv', tags: ['Very Spicy'] },
+            { id: 7, name: 'Truffle Mushroom', price: 21.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCofa8Aly3nNDqc8xsNH-Dv0oDziqwXM-xU7kovctK_qvdBZHb4g7tmbunQYI50trqneTLd_COI2hCQOLmeD_NN3BHJvscXRGyynbvCB5Q7cmJbJSGS_MpozIPJtTGeTCNGbWfo_N9z3MGaDcZOsd92hIMd7cXdZTvJcwcKVN2LW9pkDKpwG8POwmPlZPJRStIUTHAgjIawmhnPHaLl5EX4b9g7BNQQOdISI1VIq-6OrREZTnq1arCaKWqPm1INgTiCANvIT_KEkOmC', tags: ['Premium'] },
+            { id: 8, name: 'Sicilian Heat', price: 17.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5c_Se95uDByTIwezbE6wavkIN79HU34snzSVL4b-mfMMEJQ89_FtPtSPs4ivB4C_7DCv06gf7XSKEKk-eXBMF0SBmUUj5Bpqz0sLGQqcZHDItrkoU-yVlgsIZklWr4nBxevOhZGNxKUoHcTMocrqsLbWvmQtKtorIx30VTP-1fnL8FiqcozBhuBHqy7y1-cgXCvfnwZhH0Rr-ntnFYv1MJZoNl9kDVzLyHG8-XiGYVwaqUw0aZLdhvw7UpOxOCceGf9khnCWqApHU', tags: ['Traditional'] },
+            { id: 9, name: 'Buffalo Craft', price: 18.49, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJdmjJcdRgQyLPVsm_m9C8-rAgFw0D391FzVQ0wNjYja9x-RkPUC61uTY3Xe2jOZbkpSi0PrOcP1WQh_pXyAfj367BLttbWv23BgBoYpOZaTaok0Ut_FQNE3FoxD2GlD2fsKtLt3blZudHWyfilELc8pxwAQVgBKmSLUPIsV__2R6VnRQQsgm39TO68nbPtUBUfydL5WEVxLBp4xYqqs5wXU8g0yLOAlvvhik_dvXxKFADAfhDlLq19eoaIJ7fc2GhLe20XI_2nVqv', tags: ['Spicy'] },
+            { id: 10, name: 'Bianco Craft', price: 15.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGx_1NNifuOXQWzF8vpKQpE6kXPSoJtYTyP6-nqnSr2CtXUFElmUkdpOUSt-o9CmtO7nyOmMrSA8sPZfusuAk00_HEgncBskeJHK9Rxo1LDXIv4eQ8zFbvVui5dOSPO2_o0ykoDp04KOKWcmknYdiOhtVctuFD8-9_N-SbdJJSv-cWZOGw87U3kX3DABCxYJ_KdKQGlRihtxTPSyKsT6-okpDHA2kEYkbUX7H9Al4eL1dFoj-QYWF9fI7VO7G4cj-d33FPTYefvyAi', tags: ['Vegetarian'] },
+            { id: 11, name: 'Ultimate Dough', price: 22.99, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCofa8Aly3nNDqc8xsNH-Dv0oDziqwXM-xU7kovctK_qvdBZHb4g7tmbunQYI50trqneTLd_COI2hCQOLmeD_NN3BHJvscXRGyynbvCB5Q7cmJbJSGS_MpozIPJtTGeTCNGbWfo_N9z3MGaDcZOsd92hIMd7cXdZTvJcwcKVN2LW9pkDKpwG8POwmPlZPJRStIUTHAgjIawmhnPHaLl5EX4b9g7BNQQOdISI1VIq-6OrREZTnq1arCaKWqPm1INgTiCANvIT_KEkOmC', tags: ['Chef Special'] },
+            { id: 12, name: 'Zesty Herb', price: 16.49, img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5c_Se95uDByTIwezbE6wavkIN79HU34snzSVL4b-mfMMEJQ89_FtPtSPs4ivB4C_7DCv06gf7XSKEKk-eXBMF0SBmUUj5Bpqz0sLGQqcZHDItrkoU-yVlgsIZklWr4nBxevOhZGNxKUoHcTMocrqsLbWvmQtKtorIx30VTP-1fnL8FiqcozBhuBHqy7y1-cgXCvfnwZhH0Rr-ntnFYv1MJZoNl9kDVzLyHG8-XiGYVwaqUw0aZLdhvw7UpOxOCceGf9khnCWqApHU', tags: ['Light'] },
+        ];
+
+        const renderMenu = () => {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = menuItems.map(item => `
+                <div class="glass-card rounded-[32px] overflow-hidden group hover:scale-[1.02] transition-all duration-300" data-aos="fade-up">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            ${item.tags.map(tag => `<span class="bg-primary/90 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">${item.name}</h3>
+                            <span class="text-secondary font-bold">$${item.price}</span>
+                        </div>
+                        <div class="flex gap-2 mb-6">
+                            ${['S', 'M', 'L'].map(size => `
+                                <button onclick="selectSize(this)" class="size-btn flex-1 py-2 rounded-lg glass text-xs font-bold border-none transition-all ${size === 'M' ? 'bg-primary text-white shadow-lg' : 'text-on-surface/60'}">${size}</button>
+                            `).join('')}
+                        </div>
+                        <button onclick="addToCart({id: ${item.id}, name: '${item.name}', price: ${item.price}, size: 'M'})" class="ripple w-full py-4 rounded-2xl bg-surface-container-highest text-primary font-label-lg border border-primary/20 hover:bg-primary hover:text-white transition-all">ADD TO CART</button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        const selectSize = (btn) => {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.size-btn').forEach(b => {
+                b.classList.remove('bg-primary', 'text-white', 'shadow-lg');
+                b.classList.add('text-on-surface/60');
+            });
+            btn.classList.remove('text-on-surface/60');
+            btn.classList.add('bg-primary', 'text-white', 'shadow-lg');
+        };
+
+        // Drawer Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const drawer = document.getElementById('drawer');
+        const overlay = document.getElementById('drawerOverlay');
+        const closeDrawer = document.getElementById('closeDrawer');
+
+        const toggleDrawer = () => {
+            drawer.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        };
+
+        menuBtn.onclick = toggleDrawer;
+        overlay.onclick = toggleDrawer;
+        closeDrawer.onclick = toggleDrawer;
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item button').forEach(btn => {
+            btn.onclick = () => {
+                const item = btn.parentElement;
+                const content = item.querySelector('.faq-content');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                
+                content.classList.toggle('hidden');
+                icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+                item.classList.toggle('active');
+            };
+        });
+
+        // Ripple Effect
+        document.querySelectorAll('.ripple').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let x = e.clientX - e.target.getBoundingClientRect().left;
+                let y = e.clientY - e.target.getBoundingClientRect().top;
+                let ripples = document.createElement('span');
+                ripples.className = 'ripple-effect';
+                ripples.style.left = x + 'px';
+                ripples.style.top = y + 'px';
+                this.appendChild(ripples);
+                setTimeout(() => ripples.remove(), 600);
+            });
+        });
+
+        // Initial Calls
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').remove(), 500);
+            }, 1500);
+        });
+
+        renderMenu();
+        updateCartUI();
+
+        // Simple Countdown
+        setInterval(() => {
+            const now = new Date();
+            document.querySelector('.countdown-sec').textContent = (60 - now.getSeconds()).toString().padStart(2, '0');
+            document.querySelector('.countdown-min').textContent = (60 - now.getMinutes()).toString().padStart(2, '0');
+        }, 1000);
+    </script>
+</body></html>
